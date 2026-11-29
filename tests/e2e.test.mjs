@@ -385,7 +385,7 @@ test('header is one solid white bar on every page, with the first panel starting
   }
   await p.click('.menu>summary');
   const menu = await p.evaluate(() => [getComputedStyle(document.querySelector('.menu-panel')).backgroundColor, getComputedStyle(document.querySelector('.menu-panel nav a')).color]);
-  assert.deepEqual(menu, ['rgb(255, 255, 255)', 'rgb(27, 26, 24)'], 'menu links are readable');
+  assert.deepEqual(menu, ['rgb(255, 255, 255)', 'rgb(22, 20, 18)'], 'menu links are readable');
   await p.context().close();
 });
 

@@ -174,7 +174,7 @@ Add a free uptime monitor (e.g. UptimeRobot) on the home page with an SMS/email 
 
 ## Credits
 
-- Font: Archivo only (SIL Open Font License, see `src/assets/fonts/`): condensed capitals for display, normal width for text, tracked small caps for labels. Self-hosted and trimmed to the characters the site uses.
+- Fonts: Barlow Condensed (headings) and Barlow (text), SIL Open Font License, self-hosted from `src/assets/fonts/`.
 - Hero photo: Unsplash (free licence). It's cropped to remove a third-party logo and the person's face. Replace it with your own site photo when you have one.
 
 

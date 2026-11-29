@@ -14,7 +14,7 @@
   <div class="wrap qb-wrap">
     <div class="qb" id="qb" role="group" aria-label="Quote request steps">
       <fieldset>
-        <legend><span class="mono">Step 01</span>What do you need?</legend>
+        <legend>What are we building?</legend>
         <div class="chips">
           <label class="chip big"><input type="radio" name="service" value="Construction"><span>Construction</span></label>
           <label class="chip big"><input type="radio" name="service" value="Maintenance"><span>Maintenance</span></label>
@@ -23,15 +23,15 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="mono">Step 02</span>Which job?</legend>
-        <p class="mono" id="item-hint" hidden>Choose a service in step 01 first.</p>
+        <legend>Pick the job</legend>
+        <p class="mono" id="item-hint" hidden>Choose a service above first.</p>
         {{svc:construction:chips}}
         {{svc:maintenance:chips}}
         {{svc:carpentry:chips}}
       </fieldset>
 
       <fieldset>
-        <legend><span class="mono">Step 03</span>Where is the site?</legend>
+        <legend>Where is the site?</legend>
         <div class="chips">{{locChips}}</div>
         <div class="field" id="loc-other-wrap">
           <label for="loc-other">Town / farm / village</label>
@@ -40,7 +40,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="mono">Step 04</span>When, and for whom?</legend>
+        <legend>When, and for whom?</legend>
         <div class="chips">
           <label class="chip"><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label>
           <label class="chip"><input type="radio" name="timing" value="This month"><span>This month</span></label>
@@ -56,7 +56,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="mono">Step 05 · Optional</span>Anything else?</legend>
+        <legend>Anything else? (optional)</legend>
         <div class="field mt-0">
           <label for="qb-name">Your name</label>
           <input id="qb-name" name="name" type="text" maxlength="60" autocomplete="name">

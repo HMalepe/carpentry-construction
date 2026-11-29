@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = path.join(ROOT, 'src/assets');
 const mark = fs.readFileSync(path.join(ROOT, 'src/partials/logo-mark.html'), 'utf8').trim();
-const RED = '#9F2D32', CHAR = '#282828', PAPER = '#EEE9E1', GRAPHITE = '#111110', IVORY = '#ECE7DF', CORAL = '#E8736C';
+const RED = '#9F2D32', CHAR = '#282828', PAPER = '#FFFFFF', GRAPHITE = '#161412', IVORY = '#FFFFFF', CORAL = '#E8736C';
 // Fonts are embedded as data URIs: setContent() pages cannot load file:// fonts.
 const b64 = (n) => `data:font/woff2;base64,${fs.readFileSync(path.join(A, 'fonts', n)).toString('base64')}`;
-const fontCss = () => `@font-face{font-family:AR;src:url(${b64('archivo.woff2')});font-weight:100 900;font-stretch:62% 100%}`;
+const fontCss = () => [500, 800].map((w) => `@font-face{font-family:AR;font-weight:${w === 800 ? '700 900' : '100 600'};src:url(${b64(w === 800 ? 'barlow-condensed-800.woff2' : 'barlow-500.woff2')})}`).join('');
 
 // Favicon: the full-colour mark on a paper tile (stays legible in dark and light browser chrome).
 const inner = mark.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/class="r"/g, `fill="${RED}"`).replace(/class="c"/g, `fill="${CHAR}"`);
@@ -32,11 +32,11 @@ body{width:1200px;height:630px;background:${GRAPHITE};color:${IVORY};font-family
 .slats{position:absolute;top:0;bottom:0;right:0;width:46%;background:repeating-linear-gradient(90deg,#1c1b19 0 26px,#131312 26px 32px)}
 .slats::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,${GRAPHITE},transparent 40%)}
 .mk{position:absolute;right:60px;top:56px;width:250px}.mk svg{width:100%;height:auto;display:block}.r{fill:#C93C41}.c{fill:${IVORY}}
-.wm{position:absolute;left:72px;top:64px;font-weight:700;font-stretch:72%;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
-.wm small{display:block;font-weight:400;font-size:14px;letter-spacing:.3em;color:#A8A29A;margin-top:6px}
-h1{position:absolute;left:72px;bottom:150px;font-family:AR;font-stretch:68%;font-weight:700;text-transform:uppercase;font-size:110px;line-height:.95;letter-spacing:.005em}
+.wm{position:absolute;left:72px;top:64px;font-weight:700;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+.wm small{display:block;font-weight:400;font-size:14px;letter-spacing:.3em;color:#F1ECEA;margin-top:6px}
+h1{position:absolute;left:72px;bottom:150px;font-family:AR;font-weight:700;text-transform:uppercase;font-size:110px;line-height:.95;letter-spacing:.005em}
 h1 em{color:${CORAL};font-style:italic}
-.ft{position:absolute;left:72px;bottom:60px;font-size:22px;letter-spacing:.06em;color:#A8A29A}
+.ft{position:absolute;left:72px;bottom:60px;font-size:22px;letter-spacing:.06em;color:#F1ECEA}
 .bar{position:absolute;left:0;bottom:0;height:8px;width:100%;background:#9F2D32}</style>
 <div class="slats"></div><div class="mk">${mark}</div>
 <div class="wm">Malepe R&amp;R<small>Pty Ltd</small></div>

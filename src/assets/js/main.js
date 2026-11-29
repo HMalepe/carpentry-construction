@@ -597,7 +597,7 @@
     var s = state();
     if (!s.service) {
       e.preventDefault();
-      err.textContent = 'Choose a service first (step 01).';
+      err.textContent = 'Choose a service first.';
       form.querySelector('input[name="service"]').focus();
     }
   });

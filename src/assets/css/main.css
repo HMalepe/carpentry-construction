@@ -1,20 +1,24 @@
 /* ==========================================================================
-   MALEPE R&R — "Graphite Atelier" design system
-   Graphite, warm paper, timber and the logo's own brick red as the single accent.
-   Archivo only: condensed caps for display, normal width for text, tracked small caps for labels.
+   MALEPE R&R — "Signboard" design system
+   White, black and the logo's own brick red.
+   Barlow Condensed capitals for display, Barlow for text and labels.
    Mobile first. Breakpoints: 600 / 900 / 1200 / 1600.
    Motion only under html.motion (set by JS when reduced motion is not requested);
    without JS everything renders in its final state.
    ========================================================================== */
-@font-face{font-family:"Archivo";font-style:normal;font-weight:300 700;font-stretch:62% 100%;font-display:swap;src:url(/assets/fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/barlow-condensed-800.woff2) format("woff2")}
 :root{
   /* colour — graphite */
-  --g-950:#111110; --g-900:#181716; --g-850:#1F1D1B; --g-800:#2A2825; --g-700:#3A3733;
+  --g-950:#161412; --g-900:#1E1B19; --g-850:#27221F; --g-800:#332C29; --g-700:#453C38;
   /* colour — paper */
-  --paper:#EEE9E1; --paper-2:#E5DFD5; --paper-3:#D9D2C6;
+  --paper:#FFFFFF; --paper-2:#FFFFFF; --paper-3:#F8E9E8;
   /* text */
-  --ivory:#ECE7DF; --stone:#A8A29A; --stone-2:#8C867D;
-  --ink:#1B1A18; --ink-mute:#5E584F;
+  --ivory:#FFFFFF; --stone:#F1ECEA; --stone-2:#E4DDDA;
+  --ink:#161412; --ink-mute:#2F2A27;
   /* accent: the logo's own brick red. --red = brand (fills, paper); --red-hi = the same hue lifted for text on graphite */
   --red:#9F2D32; --red-hi:#E8736C; --red-ink:#9F2D32;
   /* the mark itself: reversed on dark, full colour on paper */
@@ -22,14 +26,15 @@
   /* states */
   --ok:#7FB58B; --warn:#E0A050; --warn-ink:#8A4F0E;
   /* lines */
-  --line-d:rgba(236,231,223,.12); --line-d2:rgba(236,231,223,.26);
-  --line-l:rgba(27,26,24,.14); --line-l2:rgba(27,26,24,.3);
+  --line-d:rgba(255,255,255,.28); --line-d2:rgba(255,255,255,.55);
+  --line-l:rgba(22,20,18,.9); --line-l2:#161412;
   /* contextual (overridden per tone) */
   --line:var(--line-d); --line2:var(--line-d2); --mute:var(--stone); --acc:var(--red-hi);
 
   /* type */
-  --serif:var(--sans);   /* one family: Archivo. Width axis 62-100% = condensed display to text */
-  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:var(--sans);   /* headings use --disp (set below) */
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:var(--sans);
   --fs-mega:clamp(58px,12.6vw,188px);
   --fs-xl:clamp(46px,8vw,128px);
@@ -138,7 +143,7 @@ main{counter-reset:sec}
 /* ---------- header ---------- */
 /* one solid white bar on every page and scroll position, so nothing behind it can split the logo into two colours */
 .site-head{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--head-h);background:var(--c-white);border-bottom:1px solid transparent;transition:border-color .5s var(--ease);
-  --ivory:var(--c-graphite);--stone:var(--ink-mute);--stone-2:#6B655B;--line:var(--line-l);--line2:var(--line-l2);--line-d:var(--line-l);--line-d2:var(--line-l2);--acc:var(--red);--logo-red:#9F2D32;--logo-ink:#282828}
+  --ivory:var(--c-graphite);--stone:var(--ink-mute);--stone-2:#2F2A27;--line:var(--line-l);--line2:var(--line-l2);--line-d:var(--line-l);--line-d2:var(--line-l2);--acc:var(--red);--logo-red:#9F2D32;--logo-ink:#282828}
 .site-head.is-scrolled,html:not(.js) .site-head{border-bottom-color:var(--line-l)}
 .head-in{height:100%;display:flex;align-items:center;gap:var(--s5);max-width:var(--max);margin:0 auto;padding:0 var(--margin);color:var(--ivory)}
 .logo{display:inline-flex;align-items:center;gap:12px;margin-right:auto}
@@ -656,9 +661,9 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
 .summary{background:var(--paper);color:var(--ink)}
 .summary .h{display:flex;justify-content:space-between;padding:14px 18px;background:var(--ink);color:var(--paper);font-stretch:78%;font-weight:600;font-size:11px;letter-spacing:.2em}
 .summary .r{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line-l);font-size:15px}
-.summary .r span{color:#5E584F;flex:none}
+.summary .r span{color:#2F2A27;flex:none}
 .summary .r b{font-weight:500;text-align:right;overflow-wrap:anywhere}
-.summary .r b.empty{color:#6E665B;font-weight:400}
+.summary .r b.empty{color:#2F2A27;font-weight:400}
 .qb-acts{display:grid;gap:10px;margin-top:var(--s4)}
 .qb-note{margin-top:var(--s4);font-size:13.5px;color:var(--stone)}
 .qb-err{color:var(--warn);font-size:14px;min-height:1.4em}
@@ -763,7 +768,7 @@ body{background:#fff;color:#000}}
 .invite-wide{aspect-ratio:21/9}}
 /* ======================================================================
    CATALOGUE REDESIGN — spec-sheet rails, two doors, shortlist composer
-   Headings move to condensed catalogue lettering (Archivo, 68% width, caps); the serif stays for running text.
+   Headings move to condensed catalogue lettering (Barlow Condensed caps); the serif stays for running text.
    ====================================================================== */
 .display,.h-xl,.h-l,.h-m{font-family:var(--sans);font-stretch:68%;font-weight:700;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
 .h-xl{font-size:clamp(50px,9vw,148px)}
@@ -920,39 +925,22 @@ a,button,summary,label,.pick,.door{touch-action:manipulation}
 .case-cover .ph{max-height:82vh}}
 
 /* ======================================================================
-   SOFT PANELS THEME (white page, cool-grey rounded panels, dark rounded blocks)
-   Built with the "soft panels" recipe: sections flip to the paper tone (their text, line and accent
-   tokens are already defined there), the page goes white, each section is a rounded grey panel.
-   The hero, the service strip, the process scene, the call-to-action bands, the photo hero and the footer stay dark.
+   SIGNBOARD THEME: white, black and the logo red. No grey. Sections are white (or black) bands split by hard rules.
    ====================================================================== */
-:root{--c-white:#fff;--c-fog:#EDEFF3;--c-graphite:#1B1A18;--c-radius:clamp(22px,2.6vw,40px);--c-gap:max(14px,3vw);--c-vgap:clamp(14px,2vw,28px)}
-body{background:var(--c-white)}
-.sec.tone-paper,.page-hero.tone-paper,.nf.tone-paper,.case-hero.tone-paper,section.tone-paper:not(.open):not(.svc-card){
-  background:var(--c-fog);margin:0 var(--c-gap) var(--c-vgap);border-radius:var(--c-radius)}
-/* the first panel of a page starts under the white header (the selector has to outrank the panel margin above) */
-main>section.tone-paper:first-child:not(.open){margin-top:var(--head-h);padding-top:var(--s7)}
-.tone-paper .dimline span{--dim-bg:var(--c-fog)}
-/* dark rounded blocks for contrast */
-.proc.tone-dark,.cta-band{margin:var(--c-vgap) var(--c-gap);border-radius:var(--c-radius);background:var(--c-graphite)}
-.strip{margin:0}
-/* components that assumed a dark background */
-.tone-paper .pick.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.tone-paper .rail-btn:hover:not(:disabled){border-color:var(--ink)}
-.tone-paper .cata-head .lead b{color:var(--ink)}
-.tone-paper .tile-ph.ph,.tone-paper .tile-ph{background:#fff}
-.tone-paper .tile-ph.ph{border-radius:14px}
-.tone-paper .led-draw{background:transparent}
-.tone-paper .ph{background:#fff}
-/* re-point the dark theme's text tokens inside the light panels (the skill's technique: change the tokens, not every rule) ... */
-.sec.tone-paper,.page-hero.tone-paper,.nf.tone-paper,.case-hero.tone-paper,section.tone-paper:not(.open):not(.svc-card){
-  --ivory:var(--c-graphite);--stone:var(--ink-mute);--stone-2:#6B655B}
-/* ... and put them back inside dark blocks that sit on a light page or inside a light panel */
+:root{--c-white:#fff}
+body{background:#fff;color:var(--ink)}
+main>section.tone-paper:not(.open):not(.svc-card),.sec.tone-paper{border-top:3px solid var(--ink);background:#fff}
+main>section.tone-paper:first-child:not(.open){margin-top:var(--head-h);padding-top:var(--s7);border-top:0}
+.tone-paper{--ivory:var(--ink);--stone:var(--ink-mute);--stone-2:var(--ink-mute);--mute:var(--ink-mute);--line:var(--ink);--line2:var(--ink);--line-l:var(--ink);--line-l2:var(--ink);--dim-bg:#fff}
 .tone-dark,.tone-raised,.tone-concrete,.cta-band,.proc,.strip{
-  --ivory:#ECE7DF;--stone:#A8A29A;--stone-2:#8C867D;--line:var(--line-d);--line2:var(--line-d2);--mute:var(--stone);--acc:var(--red-hi);color:var(--ivory)}
-/* form fields and placeholder cards inside the light panels */
-.tone-paper :is(input[type=text],input[type=tel],input[type=email],textarea,select){background:#fff;color:var(--ink);border-color:var(--line2)}
-.tone-paper .ph-photo{background:#fff}
-.tone-paper .ph-photo>span{background:#fff;border-color:var(--line2);color:var(--warn-ink)}
+  --ivory:#fff;--stone:#F1ECEA;--stone-2:#E4DDDA;--line:var(--line-d);--line2:var(--line-d2);--mute:var(--stone);--acc:var(--red-hi);color:#fff}
+.strip{margin:0}
+.tone-paper .pick.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tone-paper .rail-btn:hover:not(:disabled){border-color:var(--red)}
+.tone-paper .cata-head .lead b{color:var(--ink)}
+.tone-paper .tile-ph.ph,.tone-paper .tile-ph,.tone-paper .led-draw,.tone-paper .ph{background:#fff}
+.tone-paper :is(input[type=text],input[type=tel],input[type=email],textarea,select){background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.tone-paper .ph-photo,.tone-paper .ph-photo>span{background:#fff;color:var(--warn-ink)}
 
 /* ======================================================================
    ONE TYPE SYSTEM, SITE-WIDE (matches the landing page): condensed caps for big headings, condensed semi-bold sans for card and
@@ -976,6 +964,71 @@ main>section.tone-paper:first-child:not(.open){margin-top:var(--head-h);padding-
   .strip-in li:nth-child(odd) a{border-left:0}
 }
 html{color-scheme:light}
-/* quote page opens straight on the service choice: the panel edge replaces the first divider */
-main>section.qb-first:first-child{padding-top:var(--s2)}
-.qb-first .qb{border-top:0}
+/* quote builder: each option row is ONE horizontal list (swipe sideways instead of wrapping) */
+.qb .chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.qb .chips::-webkit-scrollbar{display:none}
+.qb .chip{flex:0 0 auto;scroll-snap-align:start}
+.qb .chip>span{white-space:nowrap}
+
+/* ---------- signboard type: heavy condensed capitals, solid readable labels ---------- */
+body{font-weight:500}
+b,strong{font-weight:700}
+.display,.h-xl,.h-l,.h-m,.open-h,.door strong,.hero h1,.exp-row h3,.svc-card h2,.channel h2,.feature h2,.sheet h2,.foot-sign,.menu-panel nav a,.principles h3,.swatch h3,.stage h3,.index h3,.panel h2,.panel h3,.proj-body h3,.stages h3,.verify h3,.cat-head h3,.led-row h3,.prose h2,.lb-title,.qb legend,.chip.big>span,.logo-word{
+  font-family:var(--disp);font-stretch:normal;font-weight:800;text-transform:uppercase;letter-spacing:.005em}
+.oh-l{font-weight:700}
+.principles h3,.swatch h3,.stage h3,.index h3,.panel h3,.proj-body h3,.stages h3,.verify h3,.led-row h3{font-size:clamp(26px,3vw,34px);line-height:1.05}
+.faq summary,.sched tbody th,.sheet-opt b{font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:0}
+.mono,.lbl,.eyebrow,.cap,.open-eyebrow,.door-k,.btn,.btn-text,.pick,.scope-q,.nav-d a,.menu>summary,.pickbar-t,.pickbar-go,.fab{font-family:var(--sans);font-stretch:normal;font-weight:700;letter-spacing:.04em}
+.mono,.lbl,.eyebrow,.cap,.door-k{font-size:13px}
+.btn,.btn-text{font-size:15px}
+.btn,.pick,.scope-q,.rail-btn,.field input,.field textarea{border-radius:0}
+.btn{border-width:2px}
+.tone-paper .btn:not(.btn-o):not(.btn-ghost):hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* header: the sign itself */
+.site-head,.site-head.is-scrolled,html:not(.js) .site-head{border-bottom:3px solid var(--ink)}
+.logo-word{font-size:23px;letter-spacing:.02em}
+.logo-word small{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.08em;color:var(--ink)}
+.menu>summary{background:var(--ink);color:#fff;padding:0 16px;font-size:14px}
+.menu[open]>summary{background:var(--red)}
+.menu-panel nav a{border-bottom:2px solid var(--ink);font-size:clamp(40px,11vw,56px)}
+.menu-panel .btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.menu-foot .lbl{color:var(--ink)}
+.fab{background:var(--ink);color:#fff;border:2px solid #fff}
+
+/* quote builder: three big sign rows, then solid option blocks */
+.qb{border-top:0}
+.qb fieldset{border-bottom:3px solid var(--ink)}
+.qb legend{font-size:32px;line-height:1}
+.qb fieldset:first-of-type{padding-top:0;padding-bottom:0}
+.qb fieldset:first-of-type legend{font-size:clamp(50px,13vw,72px);line-height:.92;margin-bottom:var(--s5);max-width:7.5em}
+.qb fieldset:first-of-type .chips{flex-direction:column;gap:0;overflow:visible;margin-inline:calc(-1 * var(--margin));padding:0}
+.qb fieldset:first-of-type .chip{flex:none;width:100%}
+.qb .chip.big>span{display:flex;justify-content:space-between;width:100%;min-height:82px;padding:0 var(--margin);border:0;border-top:2px solid var(--ink);border-radius:0;font-size:40px;color:var(--ink)}
+.qb .chip.big>span::after{content:"+";font-family:var(--sans);font-weight:700;font-size:26px}
+.qb .chip.big input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.qb .chip.big input:checked+span::after{content:"\2713"}
+.qb .chip.big input:focus-visible+span{outline-offset:-6px;outline-color:var(--ink)}
+.qb .chip:not(.big)>span{border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.qb .chip:not(.big) input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (min-width:900px){
+.qb fieldset:first-of-type .chips{margin-inline:0}
+.qb .chip.big>span{padding:0 var(--s4)}}
+/* phones: once a service is picked, the send button becomes a fixed bar */
+@media (max-width:899.98px){
+.qb-wrap:has(input[name=service]:checked) #qb-send{position:fixed;left:0;right:0;bottom:0;z-index:57;justify-content:space-between;min-height:76px;padding:18px 20px calc(18px + env(safe-area-inset-bottom));background:var(--ink);border:0;border-top:3px solid #fff;color:#fff;font-family:var(--disp);font-weight:800;font-size:28px}
+body:has(.qb-wrap input[name=service]:checked){padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* white type on the photo hero and black bands; cards are black, not brown */
+.svc-photo-hero{--ivory:#fff;--stone:#fff;--mute:#fff;--line:var(--line-d);--line2:var(--line-d2);--acc:var(--red-hi);color:#fff}
+.svc-card.tone-raised,.svc-card.tone-concrete,.svc-card.tone-dark{background:var(--ink)}
+.foot-sign,.foot-sign em{color:#fff}
+.door-alt{background:#fff}
+.page-hero .h-xl{font-size:clamp(50px,6.4vw,108px)}
+.qb fieldset:first-of-type{border-bottom:0}
+.qb fieldset:first-of-type .chip:last-child>span{border-bottom:2px solid var(--ink)}
+#qb-send{background:var(--ink);border-color:var(--ink);color:#fff}
+.qb-out .btn-o{border:2px solid var(--ink);color:var(--ink)}
+.site-foot,dialog.sheet,.lb,.svc-card.tone-raised,.svc-card.tone-concrete,.svc-card.tone-dark{--ivory:#fff;--stone:#F1ECEA;--stone-2:#E4DDDA;--mute:#F1ECEA;--ink-mute:#F1ECEA;--line:var(--line-d);--line2:var(--line-d2);--acc:var(--red-hi);color:#fff}
+.summary,.bubble~*,.door-alt{--ink-mute:#2F2A27}
+.site-foot .logo-word,.site-foot .logo-word small{color:#fff}
+.svc-card:is(.tone-raised,.tone-concrete,.tone-dark) .btn:not(.btn-o):not(.btn-ghost){background:#fff;border-color:#fff;color:var(--ink)}

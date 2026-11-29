@@ -1,5 +1,7 @@
 # Art direction: "Graphite Atelier"
 
+> Current look (Nov 2026): "Signboard": white, black and logo red, Barlow Condensed headings, Barlow text. Where older notes below mention Archivo, graphite or soft panels, this replaces them.
+
 > **Brand update:** the palette is built around the supplied logo (house, trowel and spanner in brick red `#9F2D32` and charcoal `#282828`). An earlier brass accent was replaced by the logo's own red. See section 4 and "The logo" below.
 
 The visual identity of the Malepe R&R website, the reasoning behind it, and the rules for keeping it intact.
