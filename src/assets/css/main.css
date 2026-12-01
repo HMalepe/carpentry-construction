@@ -1000,3 +1000,4 @@ html{color-scheme:light}
 .qb .chip.big{flex:1 1 0;min-width:0}
 .qb .chip.big>span{justify-content:center;font-size:clamp(15px,4vw,22px);padding:12px clamp(6px,3vw,22px);white-space:nowrap}
 .qb .chip>span{white-space:nowrap}
+.page-first{padding-top:calc(var(--head-h) + var(--s5))!important}   /* page opens straight on its content: clear the fixed header */
